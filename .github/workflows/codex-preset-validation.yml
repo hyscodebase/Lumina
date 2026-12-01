@@ -1,0 +1,20 @@
+name: Candle preset validation
+on:
+  push:
+    branches: [codex/evidence-7]
+permissions:
+  contents: read
+jobs:
+  offscreen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0
+      - run: python -m pip install pytest PyQt5
+      - run: python -m pytest src/Lumina/ -q
+        env:
+          QT_QPA_PLATFORM: offscreen
